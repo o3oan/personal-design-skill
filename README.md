@@ -1,4 +1,4 @@
-# Personal Design Skill · v0.5.2
+# Personal Design Skill · v0.5.3
 
 製作可編輯 PowerPoint 簡報、改版既有簡報、檢查內容與版面品質的 Skill。
 A presentation design skill for editable PowerPoint decks, revisions of existing decks, and content/layout quality review.
@@ -18,6 +18,9 @@ Copyright (c) 2026 Anna. Licensed under the [MIT License](LICENSE)。依賴、�
 - **文案規則：** 頁面標題只命名主題，不把發現或數字寫進標題；有依據的主張放在內文下方一行。
 - **六套預設色票：** 預設「黑藍紅」；想換色時可列出全部色票並產生預覽圖，由使用者選擇。
 - **插畫素材：** 內附 Open Doodles、Humaaans、Open Peeps、IRA Design 四套 SVG 素材（背景透明，PowerPoint 內可單獨移動），授權見 Third party notices。
+- **風格選擇：** 簡潔正式，或溫暖手繪插畫（暖紙白色票）。沒指定時詢問一次。
+- **手繪向量插畫：** 以程式繪製，一個物件一張圖，可分開移動；用於封面、章節頁、結尾頁，並可與內容頁合併成一份簡報。
+- **需求檢查：** 定好風格後列出需要的字型與套件，徵得同意才安裝。
 - **內容保護：** 區分「忠實呈現／主動轉譯／深度編輯」，不得捏造數字、引文或因果。
 - **字型與素材：** 製作前預檢字型，記錄素材來源與授權。
 
@@ -34,9 +37,9 @@ brew install --cask font-noto-sans-cjk-tc
 ```
 
 ```bash
-curl -L -o Personal_Design_Skill_v0.5.2.zip \
-  https://github.com/o3oan/personal-design-skill/releases/download/v0.5.2/Personal_Design_Skill_v0.5.2.zip
-unzip Personal_Design_Skill_v0.5.2.zip
+curl -L -o Personal_Design_Skill_v0.5.3.zip \
+  https://github.com/o3oan/personal-design-skill/releases/download/v0.5.3/Personal_Design_Skill_v0.5.3.zip
+unzip Personal_Design_Skill_v0.5.3.zip
 cd personal-design
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
@@ -76,6 +79,18 @@ python -B scripts/workflow.py palettes --preview palettes.png
 ```
 
 列出全部色票的色碼與適用情境，並產生預覽圖。選定後，在規格程式裡建立 `Deck(project, font, palette='色票 id')`。
+
+**手繪插畫頁（v0.5.3）**
+
+需要源泉圓體 TW（或改用思源黑體 TC、思源宋體 TC）。先檢查缺什麼，再產生三頁範例並併入內容簡報：
+
+```bash
+python -B scripts/style_preflight.py --style illustrated
+python -B examples/warm_vector_deck.py ../art.pptx
+python -B scripts/merge_decks.py ../demo-out/deck.pptx ../art.pptx ../merged.pptx --order A1,C1,C2,C3,A2,C4,C5,C6,A3
+```
+
+`A` 是插畫頁、`C` 是內容頁，數字是原檔頁次；每一頁都要列一次。畫法與限制見 ZIP 內的 `references/illustration-warm-vector.md`。
 
 **在 Codex 或 Claude Code 使用：** 把解壓後的 `personal-design/` 放進該環境的 skills 資料夾，保持資料夾完整，入口是 `SKILL.md`。然後直接下指令，例如「將附件中的定稿改成 16:9 現場簡報，保留原文與所有引文」。
 
@@ -127,9 +142,10 @@ QA 找到：小字、字型被替換（Critical）、物件重疊、字級下限
 
 | 環境 | 狀態 |
 |---|---|
-| macOS（Apple Silicon）、Python 3.12 與 3.15、LibreOffice 渲染 | 已測試：安裝、257 項測試、範例建置與渲染皆通過 |
+| macOS（Apple Silicon）、Python 3.12 與 3.15、LibreOffice 渲染 | 已測試：安裝、v0.5.2：257 項測試、範例建置與渲染皆通過；v0.5.3 在 Python 3.12 通過 260 項測試，3.15 未重測 |
 | Microsoft PowerPoint for Mac（繁體中文介面） | 已測試：範例簡報可開啟；圖表、表格、流程圖顯示正常；SVG 插畫可「轉換成圖形」並取消群組後單獨選取 |
 | 用 python-pptx 讀取、修改、存檔 | 已測試 |
+| PowerPoint for Mac：v0.5.3 插畫頁與合併後的簡報 | 可開啟；插畫物件可分開移動 |
 | 在 Claude 的代理人環境由代理人自行載入 Skill 並完成整個流程 | 已測試兩次（全新代理人、只讀 Skill 文件）：第二次一次建置成功、沒有錯誤；樣本很小，不代表所有情況 |
 | Windows、Linux | 未驗證 |
 | 其他 PowerPoint 版本、Keynote、Google 簡報 | 未驗證 |
@@ -164,8 +180,8 @@ QA 找到：小字、字型被替換（Critical）、物件重疊、字級下限
 
 ## Download
 
-[Personal_Design_Skill_v0.5.2.zip](https://github.com/o3oan/personal-design-skill/releases/download/v0.5.2/Personal_Design_Skill_v0.5.2.zip)（約 7 MB，664 個檔案）。解壓後保留完整的 `personal-design/` 資料夾，`SKILL.md` 是入口，內附 README 說明設定、依賴與本機檢查。
+[Personal_Design_Skill_v0.5.3.zip](https://github.com/o3oan/personal-design-skill/releases/download/v0.5.3/Personal_Design_Skill_v0.5.3.zip)（約 7 MB，674 個檔案）。解壓後保留完整的 `personal-design/` 資料夾，`SKILL.md` 是入口，內附 README 說明設定、依賴與本機檢查。
 
-SHA-256：`d29713aa6437361858e78e67b2b6418bb09cbf9e58903dc4bc31e0c328ab13ba`
+SHA-256：`324a81ab0bab0d7439916c1ed7cdd6ab40072f0b2c7685d1f7d3d143d331a9a2`
 
-ZIP 內含四套第三方 SVG 插畫素材，授權見 [Third party notices](THIRD_PARTY_NOTICES.md)；不含字型、Python 依賴與本地驗收用的 PPTX/PDF。此版的 ZIP 已核對逐檔 SHA-256，並在 macOS 上通過完整測試（見 Compatibility）。舊版 [v0.5.1](https://github.com/o3oan/personal-design-skill/releases/tag/v0.5.1) 與 [v0.5.0](https://github.com/o3oan/personal-design-skill/releases/tag/v0.5.0) 仍可下載。
+ZIP 內含四套第三方 SVG 插畫素材，授權見 [Third party notices](THIRD_PARTY_NOTICES.md)；不含字型、Python 依賴與本地驗收用的 PPTX/PDF。此版的 ZIP 已核對逐檔 SHA-256，並在 macOS 上通過完整測試（見 Compatibility）。舊版 [v0.5.2](https://github.com/o3oan/personal-design-skill/releases/tag/v0.5.2)、[v0.5.1](https://github.com/o3oan/personal-design-skill/releases/tag/v0.5.1) 與 [v0.5.0](https://github.com/o3oan/personal-design-skill/releases/tag/v0.5.0) 仍可下載。
