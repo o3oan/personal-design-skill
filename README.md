@@ -1,4 +1,4 @@
-# Personal Design Skill · v0.5.4
+# Personal Design Skill · v0.5.5
 
 製作可編輯 PowerPoint 簡報、改版既有簡報、檢查內容與版面品質的 Skill。
 A presentation design skill for editable PowerPoint decks, revisions of existing decks, and content/layout quality review.
@@ -9,15 +9,14 @@ Copyright (c) 2026 Anna. Licensed under the [MIT License](LICENSE)。依賴、�
 
 *預設風格「扁平幾何插畫」的樣張。內容為虛構示範資料。*
 
-## v0.5.4 更新
+## v0.5.5 更新
 
-- **新增「扁平幾何插畫」並設為預設風格**：內容頁也放有說明作用的插圖，原生圖形可逐塊改色。
-- **手繪插畫風格的內容頁也能放圖**（原本只放封面、章節頁、結尾頁）。
-- **圖表與插圖可以放在同一頁**，插圖蓋到圖表或文字時會停下來。
-- **品牌色**可套用到插畫、圖表、表格與圖解。
-- **畫圖最低標準**：看不懂、缺細節或和該頁無關的圖要重畫。
-- **檢查改進**：文字對比改看文字背後的色塊；壓在圖片上的文字會提醒人工看。
-- 修正：扁平插畫標題過長沒有提醒、Mac 上誤報缺少 LibreOffice。
+- **機構簡報先問一次：** 以學校、公司、政府單位名義發表的工作簡報，開工前先確認風格與主題色。
+- **簡潔正式的預設字型改為思源黑體 TC。**
+- **鼠尾草綠色票調整：** 背景更淺，大標改用深鼠尾草綠。
+- **交付前逐頁檢查：** 歸屬、完整、層級、閱讀順序、留白；同一份簡報有多個版本時可比對差異。
+- **QA 報告分類：** 分成「需處理」與「輕微提醒」，輕微提醒按規則歸組。
+- 修正：扁平幾何路徑的圖表中文標籤被換成其他字型；缺少 cairo 時色票預覽失敗、需求檢查誤報套件可用。
 
 ## Features
 
@@ -52,7 +51,7 @@ Copyright (c) 2026 Anna. Licensed under the [MIT License](LICENSE)。依賴、�
 
 ## 安裝
 
-1. 下載 [Personal_Design_Skill_v0.5.4.zip](https://github.com/o3oan/personal-design-skill/releases/download/v0.5.4/Personal_Design_Skill_v0.5.4.zip) 並解壓，得到 `personal-design/` 資料夾。
+1. 下載 [Personal_Design_Skill_v0.5.5.zip](https://github.com/o3oan/personal-design-skill/releases/download/v0.5.5/Personal_Design_Skill_v0.5.5.zip) 並解壓，得到 `personal-design/` 資料夾。
 2. 把**整個資料夾**放到代理人的 skills 資料夾：
 
 | 使用環境 | 放置位置 |
@@ -75,7 +74,7 @@ Copyright (c) 2026 Anna. Licensed under the [MIT License](LICENSE)。依賴、�
 - 想達成什麼
 - 資料或原稿（以哪一版為準）
 - 哪些文字、數字或頁面不能動
-- 想要的風格或品牌色；沒說就用扁平幾何插畫
+- 想要的風格或品牌色；機構簡報沒說會先問一次，其他情況沒說就用扁平幾何插畫
 
 ### 常見用法
 
@@ -91,7 +90,7 @@ Copyright (c) 2026 Anna. Licensed under the [MIT License](LICENSE)。依賴、�
 ### 流程
 
 1. **確認需求。** 資訊夠就直接做；缺的部分會影響成品時才問你。
-2. **定風格。** 見下一節。沒指定就直接用扁平幾何插畫。
+2. **定風格。** 見下一節。機構簡報先問一次風格與主題色；其他簡報沒指定就直接用扁平幾何插畫。
 3. **檢查字型與套件。** 有缺會說明缺什麼、用途和安裝方式，**你同意才安裝**。
 4. **製作。** 圖表、表格、流程圖是 PowerPoint 原生物件。
 5. **檢查。** 逐頁渲染，檢查字級、字型、重疊、對比等。
@@ -113,7 +112,7 @@ Copyright (c) 2026 Anna. Licensed under the [MIT License](LICENSE)。依賴、�
 
 | 風格 | 樣子 | 插圖放哪裡 | 適合 | 預設色票 |
 |---|---|---|---|---|
-| **扁平幾何插畫（預設）** | 米色底、簡單幾何色塊 | 封面、章節頁、結尾頁與內容頁 | 沒有特別指定時，含資訊類型簡報 | 米色・磚紅 |
+| **扁平幾何插畫（預設）** | 米色底、簡單幾何色塊 | 封面、章節頁、結尾頁與內容頁 | 非機構簡報沒有指定時，含資訊類型簡報 | 米色・磚紅 |
 | 溫暖手繪插畫 | 暖紙白底、手抖線條 | 同上 | 課堂作業、個人分享，想活潑一點的工作簡報 | 暖紙白 |
 | 簡潔正式 | 開放式編輯排版，靠留白與對齊 | 不放情境插畫 | 指定要正式、不要插畫時 | 黑藍紅 |
 
@@ -189,8 +188,8 @@ Copyright (c) 2026 Anna. Licensed under the [MIT License](LICENSE)。依賴、�
 
 | 字型 | 用在 | 官方下載 |
 |---|---|---|
-| 源泉圓體 TW | 手繪插畫與簡潔正式的預設 | [gensen-font](https://github.com/ButTaiwan/gensen-font/releases/tag/v2.100) |
-| 思源黑體 TC | 扁平幾何的內文；資訊多的工作簡報、要能搜尋文字的 PDF | [source-han-sans](https://github.com/adobe-fonts/source-han-sans/releases/tag/2.005R) |
+| 源泉圓體 TW | 手繪插畫的預設；不用於需要搜尋文字的 PDF | [gensen-font](https://github.com/ButTaiwan/gensen-font/releases/tag/v2.100) |
+| 思源黑體 TC | 簡潔正式的預設、扁平幾何的內文；資訊多的工作簡報、要能搜尋文字的 PDF | [source-han-sans](https://github.com/adobe-fonts/source-han-sans/releases/tag/2.005R) |
 | 思源宋體 TC | 扁平幾何的標題；封面、人文主題 | [source-han-serif](https://github.com/adobe-fonts/source-han-serif/releases/tag/2.003R) |
 
 另需 Python 3、LibreOffice 與 Poppler（用來渲染檢查），安裝指令見下方。
@@ -220,9 +219,9 @@ brew install --cask font-noto-sans-cjk-tc
 ```
 
 ```bash
-curl -L -o Personal_Design_Skill_v0.5.4.zip \
-  https://github.com/o3oan/personal-design-skill/releases/download/v0.5.4/Personal_Design_Skill_v0.5.4.zip
-unzip Personal_Design_Skill_v0.5.4.zip
+curl -L -o Personal_Design_Skill_v0.5.5.zip \
+  https://github.com/o3oan/personal-design-skill/releases/download/v0.5.5/Personal_Design_Skill_v0.5.5.zip
+unzip Personal_Design_Skill_v0.5.5.zip
 cd personal-design
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
@@ -295,6 +294,12 @@ python -B scripts/qa_engine.py ../merged.pptx --fresh-render ../check-render --o
 
 `check-render/` 是逐頁圖，`check.json` 是檢查結果。結束代碼 3 代表需要人看過，不是失敗。
 
+**比對兩個版本**
+
+```bash
+python -B scripts/compare_versions.py ../舊版.pptx ../新版.pptx
+```
+
 **只改一段既有文字**
 
 ```bash
@@ -355,8 +360,8 @@ QA 找到：小字、字型被替換（Critical）、物件重疊、字級下限
 
 | 環境 | 狀態 |
 |---|---|
-| macOS（Apple Silicon）、Python 3.12、LibreOffice 渲染 | 已測試：v0.5.4 通過 268 項測試，範例建置與渲染通過；Python 3.15 僅在 v0.5.2 測過 |
-| Microsoft PowerPoint for Mac（繁體中文介面） | 已測試：扁平與手繪樣張可開啟；扁平物件可拖動、改色；圖表與插圖同頁可開啟；SVG 插畫素材可「轉換成圖形」 |
+| macOS（Apple Silicon）、Python 3.12、LibreOffice 渲染 | 已測試：v0.5.5 通過 273 項測試，範例建置與渲染通過；Python 3.15 僅在 v0.5.2 測過 |
+| Microsoft PowerPoint for Mac（繁體中文介面） | 已測試（v0.5.4 樣張，v0.5.5 未重測）：扁平與手繪樣張可開啟；扁平物件可拖動、改色；圖表與插圖同頁可開啟；SVG 插畫素材可「轉換成圖形」 |
 | 用 python-pptx 讀取、修改、存檔 | 已測試 |
 | 代理人只讀 Skill 文件、自行完成整個流程 | v0.5.2 測過兩次；v0.5.4 的插畫風格尚未用全新主題測過 |
 | Windows、Linux | 未驗證 |
@@ -393,8 +398,8 @@ QA 找到：小字、字型被替換（Critical）、物件重疊、字級下限
 
 ## Download
 
-[Personal_Design_Skill_v0.5.4.zip](https://github.com/o3oan/personal-design-skill/releases/download/v0.5.4/Personal_Design_Skill_v0.5.4.zip)（約 7 MB，678 個檔案）。解壓後保留完整的 `personal-design/` 資料夾，`SKILL.md` 是入口，內附 README 說明設定、依賴與本機檢查。
+[Personal_Design_Skill_v0.5.5.zip](https://github.com/o3oan/personal-design-skill/releases/download/v0.5.5/Personal_Design_Skill_v0.5.5.zip)（約 7 MB，680 個檔案）。解壓後保留完整的 `personal-design/` 資料夾，`SKILL.md` 是入口，內附 README 說明設定、依賴與本機檢查。
 
-SHA-256：`ba965d1f0160a0c645451ff40bf73d2b7fb35394739a1d45deec4debca716419`
+SHA-256：`b90f308ca070f4fe1d49449f6decd4d12ffd0b3b080ad12cf0a843d576ffdbd9`
 
-ZIP 內含四套第三方 SVG 插畫素材，授權見 [Third party notices](THIRD_PARTY_NOTICES.md)；不含字型、Python 依賴與本地驗收用的 PPTX/PDF。此版的 ZIP 已核對逐檔 SHA-256，並在 macOS 上通過完整測試（見 Compatibility）。舊版 [v0.5.3](https://github.com/o3oan/personal-design-skill/releases/tag/v0.5.3)、[v0.5.2](https://github.com/o3oan/personal-design-skill/releases/tag/v0.5.2)、[v0.5.1](https://github.com/o3oan/personal-design-skill/releases/tag/v0.5.1) 與 [v0.5.0](https://github.com/o3oan/personal-design-skill/releases/tag/v0.5.0) 仍可下載。
+ZIP 內含四套第三方 SVG 插畫素材，授權見 [Third party notices](THIRD_PARTY_NOTICES.md)；不含字型、Python 依賴與本地驗收用的 PPTX/PDF。此版的 ZIP 已核對逐檔 SHA-256，並在 macOS 上通過完整測試（見 Compatibility）。舊版 [v0.5.4](https://github.com/o3oan/personal-design-skill/releases/tag/v0.5.4)、[v0.5.3](https://github.com/o3oan/personal-design-skill/releases/tag/v0.5.3)、[v0.5.2](https://github.com/o3oan/personal-design-skill/releases/tag/v0.5.2)、[v0.5.1](https://github.com/o3oan/personal-design-skill/releases/tag/v0.5.1) 與 [v0.5.0](https://github.com/o3oan/personal-design-skill/releases/tag/v0.5.0) 仍可下載。
