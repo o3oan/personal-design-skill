@@ -1,4 +1,4 @@
-# Personal Design Skill · v0.5.1
+# Personal Design Skill · v0.5.2
 
 製作可編輯 PowerPoint 簡報、改版既有簡報、檢查內容與版面品質的 Skill。
 A presentation design skill for editable PowerPoint decks, revisions of existing decks, and content/layout quality review.
@@ -30,12 +30,13 @@ Copyright (c) 2026 Anna. Licensed under the [MIT License](LICENSE)。依賴、�
 ```bash
 brew install cairo poppler
 brew install --cask libreoffice
+brew install --cask font-noto-sans-cjk-tc
 ```
 
 ```bash
-curl -L -o Personal_Design_Skill_v0.5.1.zip \
-  https://github.com/o3oan/personal-design-skill/releases/download/v0.5.1/Personal_Design_Skill_v0.5.1.zip
-unzip Personal_Design_Skill_v0.5.1.zip
+curl -L -o Personal_Design_Skill_v0.5.2.zip \
+  https://github.com/o3oan/personal-design-skill/releases/download/v0.5.2/Personal_Design_Skill_v0.5.2.zip
+unzip Personal_Design_Skill_v0.5.2.zip
 cd personal-design
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
@@ -47,7 +48,7 @@ pip install -r requirements.txt
 export DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib
 ```
 
-（Intel Mac 改用 `/usr/local/lib`。）建議同時設定 `export PERSONAL_DESIGN_LOCALE=zh-TW`，讓檢查依繁體中文語言標記運作。
+（Intel Mac 改用 `/usr/local/lib`。）範例簡報使用 `Noto Sans CJK TC`（上面最後一行安裝）；要用其他已安裝字型，在範例指令的專案路徑後面加上字型名稱。缺字型時建置會停在 `FONT_DECISION_REQUIRED`。自己寫規格時，繁中簡報請加 `Deck(..., locale='zh-TW')`，中文才有語言標記。
 
 **驗證安裝**
 
@@ -126,7 +127,7 @@ QA 找到：小字、字型被替換（Critical）、物件重疊、字級下限
 
 | 環境 | 狀態 |
 |---|---|
-| macOS（Apple Silicon）、Python 3.12 與 3.15、LibreOffice 渲染 | 已測試：安裝、255 項測試、範例建置與渲染皆通過 |
+| macOS（Apple Silicon）、Python 3.12 與 3.15、LibreOffice 渲染 | 已測試：安裝、257 項測試、範例建置與渲染皆通過 |
 | Microsoft PowerPoint for Mac（繁體中文介面） | 已測試：範例簡報可開啟；圖表、表格、流程圖顯示正常；SVG 插畫可「轉換成圖形」並取消群組後單獨選取 |
 | 用 python-pptx 讀取、修改、存檔 | 已測試 |
 | 在 Claude 的代理人環境由代理人自行載入 Skill 並完成整個流程 | 已測試兩次（全新代理人、只讀 Skill 文件）：第二次一次建置成功、沒有錯誤；樣本很小，不代表所有情況 |
@@ -163,8 +164,8 @@ QA 找到：小字、字型被替換（Critical）、物件重疊、字級下限
 
 ## Download
 
-[Personal_Design_Skill_v0.5.1.zip](https://github.com/o3oan/personal-design-skill/releases/download/v0.5.1/Personal_Design_Skill_v0.5.1.zip)（約 7 MB，663 個檔案）。解壓後保留完整的 `personal-design/` 資料夾，`SKILL.md` 是入口，內附 README 說明設定、依賴與本機檢查。
+[Personal_Design_Skill_v0.5.2.zip](https://github.com/o3oan/personal-design-skill/releases/download/v0.5.2/Personal_Design_Skill_v0.5.2.zip)（約 7 MB，664 個檔案）。解壓後保留完整的 `personal-design/` 資料夾，`SKILL.md` 是入口，內附 README 說明設定、依賴與本機檢查。
 
-SHA-256：`163e798e6b342d74c985bd83a8b6e2927a0445837eef5afe3cd70e982133b225`
+SHA-256：`d29713aa6437361858e78e67b2b6418bb09cbf9e58903dc4bc31e0c328ab13ba`
 
-ZIP 內含四套第三方 SVG 插畫素材，授權見 [Third party notices](THIRD_PARTY_NOTICES.md)；不含字型、Python 依賴與本地驗收用的 PPTX/PDF。此版的 ZIP 已核對逐檔 SHA-256，並在 macOS 上通過完整測試（見 Compatibility）。舊版 [v0.5.0](https://github.com/o3oan/personal-design-skill/releases/tag/v0.5.0) 仍可下載。
+ZIP 內含四套第三方 SVG 插畫素材，授權見 [Third party notices](THIRD_PARTY_NOTICES.md)；不含字型、Python 依賴與本地驗收用的 PPTX/PDF。此版的 ZIP 已核對逐檔 SHA-256，並在 macOS 上通過完整測試（見 Compatibility）。舊版 [v0.5.1](https://github.com/o3oan/personal-design-skill/releases/tag/v0.5.1) 與 [v0.5.0](https://github.com/o3oan/personal-design-skill/releases/tag/v0.5.0) 仍可下載。
