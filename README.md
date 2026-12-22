@@ -1,13 +1,23 @@
-# Personal Design Skill · v0.5.3
+# Personal Design Skill · v0.5.4
 
 製作可編輯 PowerPoint 簡報、改版既有簡報、檢查內容與版面品質的 Skill。
 A presentation design skill for editable PowerPoint decks, revisions of existing decks, and content/layout quality review.
 
 Copyright (c) 2026 Anna. Licensed under the [MIT License](LICENSE)。依賴、選用字型與內附插畫素材另有授權，見 [Third party notices](THIRD_PARTY_NOTICES.md)。
 
-![從來源資料到 6 頁可編輯簡報的範例](examples/01-new-deck-6-pages.png)
+![扁平幾何插畫：分類、流程、狀態三頁](examples/05-flat-style.png)
 
-*範例使用合成示範資料，非實際統計。*
+*預設風格「扁平幾何插畫」的樣張。內容為虛構示範資料。*
+
+## v0.5.4 更新
+
+- **新增「扁平幾何插畫」並設為預設風格**：內容頁也放有說明作用的插圖，原生圖形可逐塊改色。
+- **手繪插畫風格的內容頁也能放圖**（原本只放封面、章節頁、結尾頁）。
+- **圖表與插圖可以放在同一頁**，插圖蓋到圖表或文字時會停下來。
+- **品牌色**可套用到插畫、圖表、表格與圖解。
+- **畫圖最低標準**：看不懂、缺細節或和該頁無關的圖要重畫。
+- **檢查改進**：文字對比改看文字背後的色塊；壓在圖片上的文字會提醒人工看。
+- 修正：扁平插畫標題過長沒有提醒、Mac 上誤報缺少 LibreOffice。
 
 ## Features
 
@@ -16,10 +26,10 @@ Copyright (c) 2026 Anna. Licensed under the [MIT License](LICENSE)。依賴、�
 - **品質檢查（QA）：** 檢查字級、字型替換、物件重疊、版面平衡、語言標記、文字與背景的對比，並產出 JSON 報告與逐頁渲染圖。
 - **資訊設計規則：** 依資料關係選圖：精確查值用表格，同單位比較用長條，時間變化用折線，假設關係用有標籤的連線。並要求記錄來源、單位與分母。
 - **文案規則：** 頁面標題只命名主題，不把發現或數字寫進標題；有依據的主張放在內文下方一行。
-- **六套預設色票：** 預設「黑藍紅」；想換色時可列出全部色票並產生預覽圖，由使用者選擇。
+- **八套預設色票：** 預設「米色・磚紅」；想換色時可列出全部色票並產生預覽圖，由使用者選擇。
 - **插畫素材：** 內附 Open Doodles、Humaaans、Open Peeps、IRA Design 四套 SVG 素材（背景透明，PowerPoint 內可單獨移動），授權見 Third party notices。
-- **風格選擇：** 簡潔正式，或溫暖手繪插畫（暖紙白色票）。沒指定時詢問一次。
-- **手繪向量插畫：** 以程式繪製，一個物件一張圖，可分開移動；用於封面、章節頁、結尾頁，並可與內容頁合併成一份簡報。
+- **三種風格：** 扁平幾何插畫（預設）、溫暖手繪插畫、簡潔正式。
+- **程式繪製插畫：** 不使用生圖模型；每個物件可分開移動，可和圖表放在同一頁，也可把插畫頁與內容頁合併。
 - **需求檢查：** 定好風格後列出需要的字型與套件，徵得同意才安裝。
 - **內容保護：** 區分「忠實呈現／主動轉譯／深度編輯」，不得捏造數字、引文或因果。
 - **字型與素材：** 製作前預檢字型，記錄素材來源與授權。
@@ -34,7 +44,7 @@ Copyright (c) 2026 Anna. Licensed under the [MIT License](LICENSE)。依賴、�
 
 - [安裝](#安裝)
 - [怎麼使用](#怎麼使用)
-- [兩種風格](#兩種風格)
+- [三種風格](#三種風格)
 - [文字規則](#文字規則)
 - [字型與套件](#字型與套件)
 - [交付後要看什麼](#交付後要看什麼)
@@ -42,7 +52,7 @@ Copyright (c) 2026 Anna. Licensed under the [MIT License](LICENSE)。依賴、�
 
 ## 安裝
 
-1. 下載 [Personal_Design_Skill_v0.5.3.zip](https://github.com/o3oan/personal-design-skill/releases/download/v0.5.3/Personal_Design_Skill_v0.5.3.zip) 並解壓，得到 `personal-design/` 資料夾。
+1. 下載 [Personal_Design_Skill_v0.5.4.zip](https://github.com/o3oan/personal-design-skill/releases/download/v0.5.4/Personal_Design_Skill_v0.5.4.zip) 並解壓，得到 `personal-design/` 資料夾。
 2. 把**整個資料夾**放到代理人的 skills 資料夾：
 
 | 使用環境 | 放置位置 |
@@ -65,14 +75,14 @@ Copyright (c) 2026 Anna. Licensed under the [MIT License](LICENSE)。依賴、�
 - 想達成什麼
 - 資料或原稿（以哪一版為準）
 - 哪些文字、數字或頁面不能動
-- 想要的風格（正式或插畫）；沒說會問你一次
+- 想要的風格或品牌色；沒說就用扁平幾何插畫
 
 ### 常見用法
 
 | 你想做的事 | 可以這樣說 |
 |---|---|
 | 從資料做新簡報 | 「用附件的資料做一份 10 分鐘的進度報告，給主管看」 |
-| 依大綱製作 | 「照這份大綱做簡報，課堂作業，想要有插畫」 |
+| 依大綱製作 | 「照這份大綱做簡報，課堂作業，用手繪插畫」 |
 | 改版但不改字 | 「把這份簡報改成 16:9 現場版，保留原文與所有引文」 |
 | 局部修改 | 「只把第 3 頁標題改成『研究方法』，其他都不要動」 |
 | 只給意見 | 「只評論第 4 頁的比較圖，不要改檔案」 |
@@ -81,7 +91,7 @@ Copyright (c) 2026 Anna. Licensed under the [MIT License](LICENSE)。依賴、�
 ### 流程
 
 1. **確認需求。** 資訊夠就直接做；缺的部分會影響成品時才問你。
-2. **定風格。** 見下一節。
+2. **定風格。** 見下一節。沒指定就直接用扁平幾何插畫。
 3. **檢查字型與套件。** 有缺會說明缺什麼、用途和安裝方式，**你同意才安裝**。
 4. **製作。** 圖表、表格、流程圖是 PowerPoint 原生物件。
 5. **檢查。** 逐頁渲染，檢查字級、字型、重疊、對比等。
@@ -99,16 +109,39 @@ Copyright (c) 2026 Anna. Licensed under the [MIT License](LICENSE)。依賴、�
 
 沒特別說時：定稿改版會照原文、保留視覺方向；單頁排版修正只改你指定的部分。它不會自行編造數字、引文或因果關係。
 
-## 兩種風格
+## 三種風格
 
-| 風格 | 樣子 | 適合 | 色票 |
-|---|---|---|---|
-| 簡潔正式 | 開放式編輯排版，靠留白與對齊 | 工作、主管報告、研究發表 | 黑藍紅 |
-| 溫暖手繪插畫 | 暖紙白底，封面、章節頁、結尾頁放手繪向量插畫 | 課堂作業、個人分享，想活潑一點的工作簡報 | 暖紙白 |
+| 風格 | 樣子 | 插圖放哪裡 | 適合 | 預設色票 |
+|---|---|---|---|---|
+| **扁平幾何插畫（預設）** | 米色底、簡單幾何色塊 | 封面、章節頁、結尾頁與內容頁 | 沒有特別指定時，含資訊類型簡報 | 米色・磚紅 |
+| 溫暖手繪插畫 | 暖紙白底、手抖線條 | 同上 | 課堂作業、個人分享，想活潑一點的工作簡報 | 暖紙白 |
+| 簡潔正式 | 開放式編輯排版，靠留白與對齊 | 不放情境插畫 | 指定要正式、不要插畫時 | 黑藍紅 |
 
-整份簡報只用一種風格。插畫由代理人依主題寫繪圖程式產生（不是用生圖模型生成圖片），一個物件是一張圖，可以分開移動；資料頁不放插畫。標題是一般的 PowerPoint 文字，可直接修改。
+![手繪插畫風格：同樣三頁](examples/06-sketch-style.png)
 
-想換顏色時可以說「讓我看其他色票」，會產生預覽圖由你選。
+*和上方扁平樣張相同的場景，改用手繪風格。*
+
+### 哪一頁會放插圖
+
+| 這頁在講 | 呈現 |
+|---|---|
+| 分類、角色、服務類型 | 一類畫一個物件 |
+| 流程、步驟、分工 | 物件加箭頭 |
+| 狀態、資格、進度 | 圖上樣式配圖例 |
+| 架構、關係、案例 | 物件代表實體，連線代表真實關係 |
+| 數值比較、趨勢、查數字 | 原生圖表或表格；旁邊有空間且與主題有關才加插圖 |
+| 圖幫不上忙 | 不放 |
+
+這是代理人依規則做的判斷，不是程式自動決定，不同次製作可能不完全一樣。想先確認的話，請它「先列出每頁要放什麼圖」。
+
+### 可以移動和修改什麼
+
+- 每個物件可以分開移動。
+- 扁平幾何的物件是 PowerPoint 原生圖形，可逐塊改色。
+- 手繪風格的物件是一張手繪圖加文字，可整個移動、改文字，**不能單獨改圖裡某一塊的顏色**。
+- 標題與說明是一般的 PowerPoint 文字。
+
+整份簡報只用一種風格。想換顏色時可以說「讓我看其他色票」，或直接給品牌色。
 
 ## 文字規則
 
@@ -140,7 +173,7 @@ Copyright (c) 2026 Anna. Licensed under the [MIT License](LICENSE)。依賴、�
 **圖表上的文字** 仍要交代必要的時間、單位、分類和比較基準。
 
 **字級與字型（16:9 現場投影）**
-- 封面 40、內頁標題 28、內文與註記 20 pt；最小 20 pt。插畫頁標題用 40 pt。
+- 封面 40、內頁標題 28、內文與註記 20 pt；最小 20 pt。手繪風格的封面與章節頁標題用 40 pt。
 - 一份簡報最多三種字型。
 - 淺色背景不用淺色字，深色背景不用深色字。
 
@@ -156,9 +189,9 @@ Copyright (c) 2026 Anna. Licensed under the [MIT License](LICENSE)。依賴、�
 
 | 字型 | 用在 | 官方下載 |
 |---|---|---|
-| 源泉圓體 TW | 插畫風格的預設 | [gensen-font](https://github.com/ButTaiwan/gensen-font/releases/tag/v2.100) |
-| 思源黑體 TC | 資訊多的工作簡報、要能搜尋文字的 PDF | [source-han-sans](https://github.com/adobe-fonts/source-han-sans/releases/tag/2.005R) |
-| 思源宋體 TC | 封面、標題、人文主題 | [source-han-serif](https://github.com/adobe-fonts/source-han-serif/releases/tag/2.003R) |
+| 源泉圓體 TW | 手繪插畫與簡潔正式的預設 | [gensen-font](https://github.com/ButTaiwan/gensen-font/releases/tag/v2.100) |
+| 思源黑體 TC | 扁平幾何的內文；資訊多的工作簡報、要能搜尋文字的 PDF | [source-han-sans](https://github.com/adobe-fonts/source-han-sans/releases/tag/2.005R) |
+| 思源宋體 TC | 扁平幾何的標題；封面、人文主題 | [source-han-serif](https://github.com/adobe-fonts/source-han-serif/releases/tag/2.003R) |
 
 另需 Python 3、LibreOffice 與 Poppler（用來渲染檢查），安裝指令見下方。
 
@@ -187,9 +220,9 @@ brew install --cask font-noto-sans-cjk-tc
 ```
 
 ```bash
-curl -L -o Personal_Design_Skill_v0.5.3.zip \
-  https://github.com/o3oan/personal-design-skill/releases/download/v0.5.3/Personal_Design_Skill_v0.5.3.zip
-unzip Personal_Design_Skill_v0.5.3.zip
+curl -L -o Personal_Design_Skill_v0.5.4.zip \
+  https://github.com/o3oan/personal-design-skill/releases/download/v0.5.4/Personal_Design_Skill_v0.5.4.zip
+unzip Personal_Design_Skill_v0.5.4.zip
 cd personal-design
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
@@ -211,7 +244,7 @@ python -B scripts/workflow.py doctor
 python -B -m unittest discover -s tests
 ```
 
-`doctor` 會列出缺少的工具與字型。全部測試通過約需 30 秒。
+`doctor` 會列出缺少的工具與字型。全部測試通過約需 1 分鐘。
 
 **產生範例簡報（6 頁）**
 
@@ -222,6 +255,16 @@ python -B scripts/workflow.py build ../demo-project/deck-spec.json --root ../dem
 
 輸出資料夾必須是尚未存在的新資料夾。成品是 `demo-out/deck.pptx`，另有 `qa.json` 與 `renders/` 逐頁圖。規格怎麼寫見 ZIP 內的 `references/spec-quickstart.md`。
 
+**插畫樣張**
+
+```bash
+python -B scripts/style_preflight.py --style flat
+python -B examples/flat_vector_deck.py ../flat-sample.pptx
+python -B examples/warm_content_deck.py ../sketch-sample.pptx
+```
+
+這兩個指令畫的是固定的市集示範內容。換成你的主題需要另外寫繪圖程式，一般請代理人寫。畫法見 ZIP 內的 `references/illustration-flat.md` 與 `references/illustration-warm-vector.md`。
+
 **更換色票**
 
 ```bash
@@ -230,7 +273,7 @@ python -B scripts/workflow.py palettes --preview palettes.png
 
 列出全部色票的色碼與適用情境，並產生預覽圖。選定後，在規格程式裡建立 `Deck(project, font, palette='色票 id')`。
 
-**手繪插畫頁（v0.5.3）**
+**手繪風格的封面、章節頁與結尾頁**
 
 需要源泉圓體 TW（或改用思源黑體 TC、思源宋體 TC）。先檢查缺什麼，再產生三頁範例並併入內容簡報：
 
@@ -242,7 +285,7 @@ python -B scripts/merge_decks.py ../demo-out/deck.pptx ../art.pptx ../merged.ppt
 
 **這些指令只會畫出固定的範例**（閱讀與筆記主題的書、紙張和杯子）。執行時不需要 AI，因為畫圖的程式已經寫好。換成其他主題需要另外寫繪圖程式：請代理人依你的主題寫，或自己照 `examples/warm_vector_deck.py` 寫各物件的座標。
 
-`A` 是插畫頁、`C` 是內容頁，數字是原檔頁次；每一頁都要列一次。畫法與限制見 ZIP 內的 `references/illustration-warm-vector.md`。
+`A` 是插畫頁、`C` 是內容頁，數字是原檔頁次；每一頁都要列一次。畫法與限制見 ZIP 內的 `references/illustration-warm-vector.md`。扁平幾何的插畫頁也能用同一方式合併；要放在圖表同一頁時，改用 `FlatDeck.open()`（見 `references/illustration-flat.md`）。
 
 **檢查成品**
 
@@ -270,13 +313,13 @@ python -B scripts/powerpoint_text_edit.py -h
 
 ### 1. 從零製作 6 頁簡報
 
-由一份 Python 規格建出：帶插畫的封面、關鍵數字、重點月份以強調色標示的長條圖、對照表、流程圖與結尾頁。圖表、表格與流程圖都是原生物件，可在 PowerPoint 裡直接編輯；插畫是背景透明的 SVG，可單獨移動。頁面標題只命名主題，有依據的主張放在內文下方一行，字級用 40／28／20，只有一個強調色。QA 沒有失敗項，只有需人工看圖的版面提醒（結尾頁與封面本來就稀疏）。
+由一份 Python 規格建出（不含插畫風格）：封面、關鍵數字、重點月份以強調色標示的長條圖、對照表、流程圖與結尾頁。圖表、表格與流程圖都是原生物件，可在 PowerPoint 裡直接編輯；頁面標題只命名主題，有依據的主張放在內文下方一行，字級用 40／28／20，只有一個強調色。QA 沒有失敗項，只有需人工看圖的版面提醒（結尾頁與封面本來就稀疏）。
 
 ![6 頁簡報](examples/01-new-deck-6-pages.png)
 
 ### 2. 換色票
 
-預設是「黑藍紅」。要換色時，Skill 會列出全部色票和預覽圖，由你選擇，不會替你決定。
+預設是「米色・磚紅」。要換色時，Skill 會列出全部色票和預覽圖，由你選擇，不會替你決定。
 
 ![色票預覽](examples/04-palettes.png)
 
@@ -301,7 +344,7 @@ QA 找到：小字、字型被替換（Critical）、物件重疊、字級下限
 這不是套版型的簡報模板。構圖由內容關係決定：比較需要共同基準，查值需要清楚的欄列，假設關係需要可辨認的連線。
 
 - 以留白、精確對齊與字體層級建立節奏，避免機械置中與平均分布。
-- 避免無資訊功能的漸層、發光、玻璃擬態、裝飾性幾何與泛濫圖示。插畫只在內容適合時使用，不用來代替資料。
+- 避免無資訊功能的漸層、發光、玻璃擬態、裝飾性幾何與泛濫圖示。插畫要幫忙說明內容，不用來代替資料。
 - 一般內容頁用淺色背景；深色背景留給封面、章節頁與 Q&A、致謝頁。淺色背景不用淺色文字。
 - 內容與視覺權限分開選擇：先決定能不能改文字，再決定能改多少視覺。
 - 機器檢查不能代替人工複核。工具輸出永遠標示 G1–G4 需獨立審查，沒有「自動通過設計」。作者本人不能替自己簽 PASS。
@@ -312,11 +355,10 @@ QA 找到：小字、字型被替換（Critical）、物件重疊、字級下限
 
 | 環境 | 狀態 |
 |---|---|
-| macOS（Apple Silicon）、Python 3.12 與 3.15、LibreOffice 渲染 | 已測試：安裝、v0.5.2：257 項測試、範例建置與渲染皆通過；v0.5.3 在 Python 3.12 通過 260 項測試，3.15 未重測 |
-| Microsoft PowerPoint for Mac（繁體中文介面） | 已測試：範例簡報可開啟；圖表、表格、流程圖顯示正常；SVG 插畫可「轉換成圖形」並取消群組後單獨選取 |
+| macOS（Apple Silicon）、Python 3.12、LibreOffice 渲染 | 已測試：v0.5.4 通過 268 項測試，範例建置與渲染通過；Python 3.15 僅在 v0.5.2 測過 |
+| Microsoft PowerPoint for Mac（繁體中文介面） | 已測試：扁平與手繪樣張可開啟；扁平物件可拖動、改色；圖表與插圖同頁可開啟；SVG 插畫素材可「轉換成圖形」 |
 | 用 python-pptx 讀取、修改、存檔 | 已測試 |
-| PowerPoint for Mac：v0.5.3 插畫頁與合併後的簡報 | 可開啟；插畫物件可分開移動 |
-| 在 Claude 的代理人環境由代理人自行載入 Skill 並完成整個流程 | 已測試兩次（全新代理人、只讀 Skill 文件）：第二次一次建置成功、沒有錯誤；樣本很小，不代表所有情況 |
+| 代理人只讀 Skill 文件、自行完成整個流程 | v0.5.2 測過兩次；v0.5.4 的插畫風格尚未用全新主題測過 |
 | Windows、Linux | 未驗證 |
 | 其他 PowerPoint 版本、Keynote、Google 簡報 | 未驗證 |
 | 沒有預先安裝思源黑體、源泉圓體時的行為 | 未驗證 |
@@ -327,7 +369,8 @@ QA 找到：小字、字型被替換（Critical）、物件重疊、字級下限
 - 主要為繁體中文工作流程設計，其他語言需自行設定語言標籤並檢查字型涵蓋。
 - 目前不是「貼上文字就產生簡報」的一鍵工具：代理人需要依資料寫一份 Python 規格。模板提供乾淨的骨架，簡報有沒有節奏與設計感，仍取決於內容安排、圖表選擇與是否適合放插畫。
 - 檢查是本地機器檢查，不能判斷「設計得好不好」。PowerPoint 動畫、播放效果仍須在目標程式確認。文字對比檢查只涵蓋明確指定的文字顏色。
-- 內附插畫為手繪或扁平風格，不適合所有正式場合。IRA Design 素材使用 CSS 樣式，Compiler 路徑不支援，需走直接製作路徑；少數其他檔案含 Compiler 不支援的結構，會報明確錯誤。
+- 程式繪製的插圖好不好看取決於代理人當次寫的繪圖程式；工具只檢查重疊與對比。
+- 內附的第三方插畫素材為手繪或扁平風格，不適合所有正式場合。IRA Design 素材使用 CSS 樣式，Compiler 路徑不支援，需走直接製作路徑；少數其他檔案含 Compiler 不支援的結構，會報明確錯誤。
 - 內建預設為 16:9 現場投影（正文最小 20 pt），其他情境請自訂 preset。
 
 ## Troubleshooting
@@ -350,8 +393,8 @@ QA 找到：小字、字型被替換（Critical）、物件重疊、字級下限
 
 ## Download
 
-[Personal_Design_Skill_v0.5.3.zip](https://github.com/o3oan/personal-design-skill/releases/download/v0.5.3/Personal_Design_Skill_v0.5.3.zip)（約 7 MB，674 個檔案）。解壓後保留完整的 `personal-design/` 資料夾，`SKILL.md` 是入口，內附 README 說明設定、依賴與本機檢查。
+[Personal_Design_Skill_v0.5.4.zip](https://github.com/o3oan/personal-design-skill/releases/download/v0.5.4/Personal_Design_Skill_v0.5.4.zip)（約 7 MB，678 個檔案）。解壓後保留完整的 `personal-design/` 資料夾，`SKILL.md` 是入口，內附 README 說明設定、依賴與本機檢查。
 
-SHA-256：`324a81ab0bab0d7439916c1ed7cdd6ab40072f0b2c7685d1f7d3d143d331a9a2`
+SHA-256：`ba965d1f0160a0c645451ff40bf73d2b7fb35394739a1d45deec4debca716419`
 
-ZIP 內含四套第三方 SVG 插畫素材，授權見 [Third party notices](THIRD_PARTY_NOTICES.md)；不含字型、Python 依賴與本地驗收用的 PPTX/PDF。此版的 ZIP 已核對逐檔 SHA-256，並在 macOS 上通過完整測試（見 Compatibility）。舊版 [v0.5.2](https://github.com/o3oan/personal-design-skill/releases/tag/v0.5.2)、[v0.5.1](https://github.com/o3oan/personal-design-skill/releases/tag/v0.5.1) 與 [v0.5.0](https://github.com/o3oan/personal-design-skill/releases/tag/v0.5.0) 仍可下載。
+ZIP 內含四套第三方 SVG 插畫素材，授權見 [Third party notices](THIRD_PARTY_NOTICES.md)；不含字型、Python 依賴與本地驗收用的 PPTX/PDF。此版的 ZIP 已核對逐檔 SHA-256，並在 macOS 上通過完整測試（見 Compatibility）。舊版 [v0.5.3](https://github.com/o3oan/personal-design-skill/releases/tag/v0.5.3)、[v0.5.2](https://github.com/o3oan/personal-design-skill/releases/tag/v0.5.2)、[v0.5.1](https://github.com/o3oan/personal-design-skill/releases/tag/v0.5.1) 與 [v0.5.0](https://github.com/o3oan/personal-design-skill/releases/tag/v0.5.0) 仍可下載。
